@@ -27,11 +27,12 @@ export function parseRunnerArgs(argv) {
   const config = { agent: 'auto', maxJobs: 5, targetApplied: null, noScan: true, scanOnEmpty: true, refresh: false, dryRun: false, timeoutMinutes: DEFAULT_TIMEOUT_MIN };
   let sawScan = false;
   let sawNoScan = false;
+  let sawScanOnEmpty = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--no-scan') { config.noScan = true; config.scanOnEmpty = false; sawNoScan = true; }
     else if (a === '--scan') { config.noScan = false; config.scanOnEmpty = false; sawScan = true; }
-    else if (a === '--scan-on-empty') config.scanOnEmpty = true;
+    else if (a === '--scan-on-empty') { config.scanOnEmpty = true; sawScanOnEmpty = true; }
     else if (a === '--no-scan-on-empty') config.scanOnEmpty = false;
     else if (a === '--refresh-registry') config.refresh = true;
     else if (a === '--dry-run') config.dryRun = true;
@@ -45,9 +46,10 @@ export function parseRunnerArgs(argv) {
     } else throw new Error('unknown runner argument: ' + a);
   }
   if (sawScan && sawNoScan) throw new Error('--scan conflicts with --no-scan; choose exactly one');
+  if (sawNoScan && sawScanOnEmpty) throw new Error('--scan-on-empty conflicts with --no-scan; choose exactly one');
   if (config.noScan && config.refresh) throw new Error('--no-scan conflicts with --refresh-registry');
   if (!['auto', ...SUPPORTED_AGENTS].includes(config.agent)) throw new Error('unsupported agent: ' + config.agent);
-  if (config.maxJobs !== Infinity && (!Number.isSafeInteger(config.maxJobs) || config.maxJobs < 1)) throw new Error('--max-jobs must be a positive integer');
+  if (!Number.isSafeInteger(config.maxJobs) || config.maxJobs < 1) throw new Error('--max-jobs must be a positive integer');
   if (config.targetApplied !== null && (!Number.isSafeInteger(config.targetApplied) || config.targetApplied < 1)) throw new Error('--target-applied must be a positive integer');
   if (!Number.isFinite(config.timeoutMinutes) || config.timeoutMinutes < 1 || config.timeoutMinutes > 110) throw new Error('--timeout-minutes must be 1..110');
   return config;
