@@ -163,7 +163,7 @@ node autopilot-resume.mjs select --generated output/tailored/acme.pdf --title "F
 
 ## Candidate answers
 
-Use the selected candidate profile/CV and verified application context for factual identity and experience fields. The agent may improve truthful wording. Evaluate listed requirements for the actual posting and use the original suitability framework: missing a *preferred* or ordinary listed qualification is not an automatic hard exclusion. Respect genuinely non-negotiable eligibility, the user's explicit hard constraints and clear direction incompatibility; do not submit an ineligible or unrelated application.
+Use the selected candidate profile/CV and verified application context for factual identity and experience fields. The agent may improve truthful wording. Evaluate listed requirements for the actual posting and use the original suitability framework: missing a *preferred* or ordinary listed qualification is not an automatic hard exclusion. Distinguish an employer's residence or location policy from legal work authorization. Follow the user's explicit location preference when deciding whether to attempt a form; answer residence, work authorization and sponsorship questions truthfully and stop if the form cannot be completed truthfully. Respect genuinely non-negotiable eligibility, the user's explicit hard constraints and clear direction incompatibility; do not submit an ineligible or unrelated application.
 
 Do not invent a different identity or credentials whose falsity would make the submitted application unusable later. When an application asks for a fact that is not available, prefer a truthful/neutral option when possible; if the site makes the flow genuinely impossible, record the actual blocker and continue the queue.
 

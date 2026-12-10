@@ -163,7 +163,7 @@ test('Codex skill router explicitly discovers fork Autopilot and no conflicting 
   assert.match(skill, /\| `autopilot` \| `autopilot`/);
   assert.match(skill, /Autonomous submission routing/);
   assert.match(skill, /подай N откликов/);
-  assert.match(skill, /review-first/);
+  assert.match(skill, /`apply` never presses Submit/);
   assert.equal(pkg.scripts['autopilot:live'], 'node autopilot-runner.mjs');
   assert.equal(pkg.scripts['autopilot:full-scan'], 'node autopilot-scan.mjs --ats-full');
 });
@@ -200,6 +200,9 @@ test('worker instructions avoid duplicate upstream policy loading and retain the
   assert.match(instruction, /modes\/autopilot\.md/);
   assert.match(instruction, /ONE already-leased job/);
   assert.match(instruction, /currently selected candidate profile/);
+  assert.match(instruction, /modes\/_custom\.md supplies procedure and style, not facts/);
+  assert.match(instruction, /primary sources permitted by AGENTS\.md/);
+  assert.match(instruction, /never misrepresent residence, work authorization or sponsorship/);
   assert.doesNotMatch(instruction, /React\/Next\.js\/Vue match/);
 });
 
