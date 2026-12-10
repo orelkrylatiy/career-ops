@@ -95,6 +95,8 @@ It tailors your CV and drafts your&nbsp;answers. <strong>You&nbsp;press&nbsp;Sub
   <a href="https://www.producthunt.com/products/santifer-io?utm_source=badge-featured&utm_medium=badge" rel="noopener noreferrer"><img src="docs/press/producthunt.svg" alt="Featured on Product Hunt" width="206" height="54"></a>
 </p>
 
+> **Using this fork?** The upstream instructions below describe the standard review-first workflow. This repository also provides a separate, optional [Autopilot extension](docs/AUTOPILOT.md). `npm run autopilot` is a dry-run; real submissions require an explicitly selected candidate profile, current-session authorization, successful preflight and `AUTOPILOT_LIVE=1 npm run autopilot:live`. See [isolated profiles](docs/PROFILES.md) and [regional sources](docs/REGIONAL_SOURCES.md). Do not use the upstream npm initializer to install this fork.
+
 ## Your turn
 
 Paste one job you were about to apply to tonight. If it comes back <em>do not apply</em>, you just got the night back. If it comes back with a plan, you know what to do next.
