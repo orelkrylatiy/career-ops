@@ -13,6 +13,11 @@ test('runner defaults to real autonomous mode and accepts bounded options', () =
   assert.equal(parseRunnerArgs(['--agent','codex','--max-jobs','3','--timeout-minutes','12']).maxJobs, 3);
   assert.throws(() => parseRunnerArgs(['--no-scan', '--refresh-registry']), /conflicts/);
   assert.throws(() => parseRunnerArgs(['--max-jobs','0']), /positive/);
+  for (const value of ['Infinity', '1e309', '9007199254740992']) {
+    assert.throws(() => parseRunnerArgs(['--max-jobs', value]), /positive integer/);
+  }
+  assert.throws(() => parseRunnerArgs(['--no-scan', '--scan-on-empty']), /conflicts/);
+  assert.throws(() => parseRunnerArgs(['--scan-on-empty', '--no-scan']), /conflicts/);
   assert.throws(() => parseRunnerArgs(['--no-scan', '--scan']), /conflicts/);
   assert.throws(() => parseRunnerArgs(['--scan', '--no-scan']), /conflicts/);
   assert.equal(parseRunnerArgs(['--target-applied','30','--max-jobs','120']).targetApplied, 30);
